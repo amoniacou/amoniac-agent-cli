@@ -1,0 +1,24 @@
+version: 2
+
+builds:
+  - main: ./cmd/amoniac-agent-cli
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w -X main.version=v{{ .Version }}
+
+archives:
+  - formats:
+      - tar.gz
+
+snapshot:
+  version_template: "{{ incpatch .Version }}-dev"
+
+checksum:
+  name_template: checksums.txt
